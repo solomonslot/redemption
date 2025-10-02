@@ -1,0 +1,8 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+requests==2.32.3
+blspy==2.0.3
+web3>=6,<7
+eth-account>=0.8,<0.10
+eth-utils>=2,<3
