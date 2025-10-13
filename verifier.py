@@ -49,15 +49,30 @@ from decimal import Decimal, ROUND_HALF_UP, getcontext
 getcontext().prec = 50
 # Logging setup
 import logging
+import sys
+
 _DEBUG_ENV = os.getenv("DEBUG", "0").strip().lower() in ("1", "true", "yes", "on") or os.getenv("VERBOSE", "0").strip().lower() in ("1", "true", "yes", "on")
+
+FORMAT="%(asctime)s %(levelname)s %(name)s: %(message)s"
+
 logging.basicConfig(
     level=logging.DEBUG if _DEBUG_ENV else logging.INFO,
-    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    format=FORMAT,
     force=True,
 )
 logger = logging.getLogger("verifier")
 if _DEBUG_ENV:
     logger.setLevel(logging.DEBUG)
+
+# Create a StreamHandler that writes to sys.stderr
+handler = logging.StreamHandler(sys.stderr)
+
+# Define a formatter (optional, but good practice)
+formatter = logging.Formatter(FORMAT)
+handler.setFormatter(formatter)
+
+# Add the handler to the logger
+logger.addHandler(handler)
 
 # Optional: load environment variables from .env next to this file
 try:
